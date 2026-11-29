@@ -356,6 +356,16 @@ classBody[int t]
         sep? RBRACE
     ;
 
+jasmModifier
+    :
+    NL* JASM jasmBody
+    ;
+jasmBody
+    :
+    LBRACE NL*
+      sep? RBRACE
+    ;
+
 enumConstants
     :   enumConstant (NL* COMMA NL* enumConstant)*
     ;

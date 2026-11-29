@@ -31,6 +31,10 @@
  * The Groovy grammar is based on the optimized Java grammar:
  * https://github.com/antlr/grammars-v4/tree/master/java/java
  */
+ /*
+ * This file been added Jpp Grammar Rule,
+ * The Jpp grammar is based on the Groovy grammar.
+ */
 lexer grammar GroovyLexer;
 
 options {
@@ -686,6 +690,7 @@ CONST         : 'const';
 CONTINUE      : 'continue';
 DEFAULT       : 'default';
 DO            : 'do';
+JASM          : 'jasm';
 
 fragment
 DOUBLE        : 'double';
