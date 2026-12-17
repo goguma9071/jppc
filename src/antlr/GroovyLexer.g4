@@ -31,6 +31,10 @@
  * The Groovy grammar is based on the optimized Java grammar:
  * https://github.com/antlr/grammars-v4/tree/master/java/java
  */
+ /*
+ * This file been added Jpp Grammar Rule,
+ * The Jpp grammar is based on the Groovy grammar.
+ */
 lexer grammar GroovyLexer;
 
 options {
@@ -163,7 +167,7 @@ options {
             INSTANCEOF, INTERFACE, MODULE, NATIVE, NEW, NON_SEALED, PACKAGE,
             PERMITS, PRIVATE, PROTECTED, PUBLIC, RECORD, SEALED, STATIC,
             STRICTFP, SUPER, SWITCH, SYNCHRONIZED, THROWS, TRANSIENT, TRY,
-            VAL, VAR, VOID, VOLATILE, WHILE
+            VAL, VAR, VOID, VOLATILE, WHILE, JASM, ALLOC, DELETE, HEAP, OFFHEAP, DELETE // add jpp keywords
         };
         int[] statementIntroducers = {
             ASSERT, AWAIT, CASE, DEFER, DO, ELSE, RETURN, THROW, YIELD
@@ -686,6 +690,7 @@ CONST         : 'const';
 CONTINUE      : 'continue';
 DEFAULT       : 'default';
 DO            : 'do';
+JASM          : 'jasm';
 
 fragment
 DOUBLE        : 'double';
@@ -716,6 +721,8 @@ LONG          : 'long';
 MODULE        : 'module';
 NATIVE        : 'native';
 NEW           : 'new';
+ALLOC         : 'alloc'; // Jpp
+DELETE        : 'delete'; // Jpp
 NON_SEALED    : 'non-sealed';
 PACKAGE       : 'package';
 PERMITS       : 'permits';
@@ -745,6 +752,8 @@ VOID          : 'void';
 VOLATILE      : 'volatile';
 WHILE         : 'while';
 YIELD         : 'yield';
+OFFHEAP       : 'offheap'; //Jpp
+HEAP          : 'heap'; // Jpp
 
 // §3.10.1 Integer Literals
 // Digit sequences use character classes (optimized Java grammar style) so the
@@ -1018,6 +1027,7 @@ SPREAD_DOT              : '*.';
 SAFE_DOT                : '?.';
 SAFE_INDEX              : '?[' { this.enterParen();     } -> pushMode(DEFAULT_MODE);
 SAFE_CHAIN_DOT          : '??.';
+NULL_COALESCE           : '??';
 ELVIS                   : '?:';
 METHOD_POINTER          : '.&';
 METHOD_REFERENCE        : '::';
@@ -1026,7 +1036,7 @@ REGEX_MATCH             : '==~';
 POWER                   : '**';
 POWER_ASSIGN            : '**=';
 SPACESHIP               : '<=>';
-IDENTICAL               : '===';
+IDENTICAL               : '===';// this will be equal()
 IMPLIES                 : '==>';
 NOT_IDENTICAL           : '!==';
 ARROW                   : '->';
@@ -1060,7 +1070,7 @@ NOT             : '!';
 BITNOT          : '~';
 QUESTION        : '?';
 COLON           : ':';
-EQUAL           : '==';
+EQUAL           : '=='; // In Groovy, this is a equal() role. But in Jpp this will take a role of address compare, following Java . '===' will be '==' of groovy
 LE              : '<=';
 GE              : '>=';
 NOTEQUAL        : '!=';
@@ -1090,6 +1100,7 @@ LSHIFT_ASSIGN   : '<<=';
 RSHIFT_ASSIGN   : '>>=';
 URSHIFT_ASSIGN  : '>>>=';
 ELVIS_ASSIGN    : '?=';
+NULL_COALESCE_ASSIGN : '??=';
 
 
 // §3.8 Identifiers (must appear after all keywords in the grammar)
@@ -1205,3 +1216,4 @@ SH_COMMENT
 UNEXPECTED_CHAR
     :   . { requireUnexpectedCharacter(errorIgnored); }
     ;
+//todo: i need to add about pointer (ex: char p* ..)
