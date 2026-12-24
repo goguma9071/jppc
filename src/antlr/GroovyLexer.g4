@@ -686,6 +686,7 @@ fragment
 CHAR          : 'char';
 
 CLASS         : 'class';
+STRUCT        : 'Sstruct';
 CONST         : 'const';
 CONTINUE      : 'continue';
 DEFAULT       : 'default';

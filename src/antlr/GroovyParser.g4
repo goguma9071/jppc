@@ -319,7 +319,7 @@ typeList
 
 
 /**
- *  t   0: class; 1: interface; 2: enum; 3: annotation; 4: trait; 5: record
+ *  t   0: class; 1: interface; 2: enum; 3: annotation; 4: trait; 5: record; 6: struct
  */
 classDeclaration
 locals[ int t ]
@@ -327,8 +327,9 @@ locals[ int t ]
         |   INTERFACE    { $t = 1; }
         |   ENUM         { $t = 2; }
         |   AT INTERFACE { $t = 3; }
-        |   TRAIT        { $t = 4; }
+        |   TRAIT        { $t = 4; } // Will be different to groovy
         |   RECORD       { $t = 5; }
+        |   STRUCT       { $t = 6; } // Jpp Grammar
         )
         identifier
         (NL* typeParameters)?
@@ -710,7 +711,7 @@ typeNamePairs
     ;
 
 typeNamePair
-    :   (DEF | VAL | VAR | type)? MUL? variableDeclaratorId
+    :   (VAL | VAR | type)? MUL? variableDeclaratorId // Delete DEF for jpp
     ;
 
 keyedPair
