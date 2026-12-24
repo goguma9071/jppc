@@ -123,6 +123,22 @@ options {
         }
         return token != null && token.getType() != DOT && token.getType() != SEMI;
     }
+
+    /**
+    * -Jpp
+    * this function will be active when the file extension is .jpp
+    * The reason of this exist is the groovy source code will affect when this grammar rule has been change.
+    */
+
+    private boolean isJppExtension = false;
+
+     public void setJpp(boolean JppMode) {
+       isJppExtension = JppMode;
+     }
+
+     private boolean isJpp() {
+        return isJppExtension;
+     }
 }
 
 // starting point for parsing a groovy file
@@ -1583,6 +1599,8 @@ keywords
     |   PROTECTED
     |   PRIVATE
     ;
+
+
 
 sep
     :   { !isJpp() }? (NL | SEMI)+

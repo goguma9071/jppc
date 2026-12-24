@@ -2916,7 +2916,7 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
         VariableExpression ve = configureAST(
                 new VariableExpression(
                         this.visitVariableDeclaratorId(ctx.variableDeclaratorId()).getName(),
-                        binderType(ctx.DEF(), ctx.VAL(), ctx.VAR(), ctx.type())),
+                        binderType(ctx.VAL(), ctx.VAR(), ctx.type())), // Eliminated DEF (ctx.DEF()) //todo: I need to figure out this
                 ctx);
         if (asBoolean(ctx.VAL())) {
             ve.setModifiers(ve.getModifiers() | Opcodes.ACC_FINAL);
