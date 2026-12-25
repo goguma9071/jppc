@@ -2937,6 +2937,10 @@ public class AsmClassGenerator extends ClassGenerator {
         }
     }
 
+    public void allocNativeMem(final ASTNode node, final String name) {
+        //todo: I might be to complete the code of allocation the object to OffHeap, What Can I do?
+    }
+
     /**
      * Throws a parser exception associated with the current AST node.
      *
