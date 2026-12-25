@@ -2916,7 +2916,7 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
         VariableExpression ve = configureAST(
                 new VariableExpression(
                         this.visitVariableDeclaratorId(ctx.variableDeclaratorId()).getName(),
-                        binderType(ctx.VAL(), ctx.VAR(), ctx.type())), // Eliminated DEF (ctx.DEF()) //todo: I need to figure out this
+                        binderType(ctx.VAL(), ctx.VAR(), ctx.type())), // Eliminated DEF (ctx.DEF()) //todo: I need to figure out this error why get this error?
                 ctx);
         if (asBoolean(ctx.VAL())) {
             ve.setModifiers(ve.getModifiers() | Opcodes.ACC_FINAL);
@@ -2938,7 +2938,7 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
         VariableExpression ve = configureAST(
                 new VariableExpression(
                         this.visitVariableDeclaratorId(ctx.variableDeclaratorId()).getName(),
-                        binderType(ctx.DEF(), ctx.VAL(), ctx.VAR(), ctx.type())),
+                        binderType(ctx.VAL(), ctx.VAR(), ctx.type())), // removed ctx.DEF(), Keyword 'def' on jpp is not allowed to use for variable expression.
                 ctx);
         if (asBoolean(ctx.VAL())) {
             ve.setModifiers(ve.getModifiers() | Opcodes.ACC_FINAL);
@@ -2948,10 +2948,11 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
     }
 
     /** GEP-20: resolve a binder's declared type — `def`/`val`/`var` produce the dynamic type, same as omitting a type. */
-    private ClassNode binderType(final TerminalNode defNode, final TerminalNode valNode, final TerminalNode varNode, final TypeContext typeCtx) {
-        if (asBoolean(defNode) || asBoolean(valNode) || asBoolean(varNode)) return ClassHelper.dynamicType();
+    /** TODO: Should be ignoring? val and var keyword must be static , Not Dynamic. def keyword must be use to only expression the function auto type guessing */
+    private ClassNode binderType(final TerminalNode valNode, final TerminalNode varNode, final TypeContext typeCtx) {
+        if (asBoolean(valNode) || asBoolean(varNode)) return ClassHelper.dynamicType();
         return this.visitType(typeCtx);
-    }
+    } // !! I removed defNode argument. and also removed asBoolean(defNode)
 
     /**
      * Returns one {@link DeclarationExpression} per declarator. The shared variable type stored
