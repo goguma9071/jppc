@@ -2948,7 +2948,9 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
     }
 
     /** GEP-20: resolve a binder's declared type — `def`/`val`/`var` produce the dynamic type, same as omitting a type. */
-    /** TODO: Should be ignoring? val and var keyword must be static , Not Dynamic. def keyword must be use to only expression the function auto type guessing */
+    /** In this part, This is Phase 3, Compiler didn't now which type is it.
+     * SO it just return dynamic type, and if get @CompileStatic, that will be static
+     * def keyword must be use to only expression of function auto type guessing */
     private ClassNode binderType(final TerminalNode valNode, final TerminalNode varNode, final TypeContext typeCtx) {
         if (asBoolean(valNode) || asBoolean(varNode)) return ClassHelper.dynamicType();
         return this.visitType(typeCtx);
