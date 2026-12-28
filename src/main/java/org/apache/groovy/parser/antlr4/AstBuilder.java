@@ -2922,7 +2922,7 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
         VariableExpression ve = configureAST(
                 new VariableExpression(
                         this.visitVariableDeclaratorId(ctx.variableDeclaratorId()).getName(),
-                        binderType(ctx.DEF(), ctx.VAL(), ctx.VAR(), ctx.type())),
+                        binderType(ctx.VAL(), ctx.VAR(), ctx.type())), // removed ctx.DEL() because deleted def keyword on type declaration(Only for function auto type).
                 ctx);
         if (asBoolean(ctx.VAL())) {
             ve.setModifiers(ve.getModifiers() | Opcodes.ACC_FINAL);
@@ -2944,7 +2944,7 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
         VariableExpression ve = configureAST(
                 new VariableExpression(
                         this.visitVariableDeclaratorId(ctx.variableDeclaratorId()).getName(),
-                        binderType(ctx.DEF(), ctx.VAL(), ctx.VAR(), ctx.type())),
+                        binderType(ctx.VAL(), ctx.VAR(), ctx.type())), //deleted ctx.DEF()
                 ctx);
         if (asBoolean(ctx.VAL())) {
             ve.setModifiers(ve.getModifiers() | Opcodes.ACC_FINAL);
@@ -2954,8 +2954,8 @@ public class AstBuilder extends GroovyParserBaseVisitor<Object> {
     }
 
     /** GEP-20: resolve a binder's declared type — `def`/`val`/`var` produce the dynamic type, same as omitting a type. */
-    private ClassNode binderType(final TerminalNode defNode, final TerminalNode valNode, final TerminalNode varNode, final TypeContext typeCtx) {
-        if (asBoolean(defNode) || asBoolean(valNode) || asBoolean(varNode)) return ClassHelper.dynamicType();
+    private ClassNode binderType(final TerminalNode valNode, final TerminalNode varNode, final TypeContext typeCtx) {
+        if (asBoolean(valNode) || asBoolean(varNode)) return ClassHelper.dynamicType(); //deleted asBoolean(defNode) and args that 'final terminalNode defNode'
         return this.visitType(typeCtx);
     }
 
